@@ -40,8 +40,8 @@ The generated code uses runtime helpers for Scratch-specific behavior, so indivi
 
 | Category | Status |
 |---|---|
-| Motion, Looks, Sound, Events, Control, Sensing, Operators, Variables, Lists, My Blocks | Supported |
-| Pen, Music, Video Sensing, other extensions | Not implemented |
+| Motion, Looks, Sound, Events, Control, Sensing, Operators, Variables, Lists, My Blocks, Pen | Supported |
+| Music, Video Sensing, other extensions | Not implemented |
 
 Supported means the block categories are implemented in the converter. It does not guarantee that every project will behave exactly as it does in Scratch.
 
@@ -55,7 +55,7 @@ Supported means the block categories are implemented in the converter. It does n
 - **Variable monitor:** Variables cannot yet be monitored live in the editor.
 - **SVG text rendering:** Text in SVG costumes is not rendered correctly and requires a different rendering approach.
 - **2D editor preview:** Sprites and costumes are not displayed in the editor viewport. Their images are loaded at runtime.
-- **Extensions:** Scratch extensions are not supported yet. See [Extensions](#extensions).
+- **Extensions:** Scratch extensions are not supported yet (except Pen). See [Extensions](#extensions).
 - **Additional converter settings:** Fencing, miscellaneous limits, custom framerate, and username input are not available yet. See [Roadmap](#roadmap).
 
 **Behavioral differences**
