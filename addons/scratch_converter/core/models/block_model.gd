@@ -11,6 +11,7 @@ enum BlockTypes {
     OPERATOR,
     DATA,
 	PROCEDURES,
+	PEN,
     UNKNOWN
 }
 

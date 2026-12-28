@@ -106,6 +106,30 @@ static func list_join(list: Array, sep: String) -> String:
             all_single = false; break
     return ("" if all_single else sep).join(list.map(func(x): return S.str(x)))
 
+static func mathop(op: String, x: float) -> float:
+    match op:
+        "abs": return abs(x)
+        "floor": return floor(x)
+        "ceiling": return ceil(x)
+        "sqrt": return sqrt(x)
+        "sin": return sin(deg_to_rad(x))
+        "cos": return cos(deg_to_rad(x))
+        "tan": return tan(deg_to_rad(x))
+        "asin": return rad_to_deg(asin(x))
+        "acos": return rad_to_deg(acos(x))
+        "atan": return rad_to_deg(atan(x))
+        "ln": return log(x)
+        "log": return log(x) / log(10.0)
+        "e ^": return exp(x)
+        "10 ^": return pow(10.0, x)
+    return x
+
+static func letter_of(index, s) -> String:
+    var i := int(round(num(index)))
+    var str := S.str(s)
+    if i < 1 or i > str.length(): return ""
+    return str[i - 1]
+
 static func _resolve_list_index(index, len: int, allow_all: bool) -> int:
     if index is String:
         var s := (index as String).to_lower().strip_edges()

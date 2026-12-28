@@ -10,6 +10,15 @@ var _next_usage_id: int = 0
 func _init(sprite: ScratchSprite) -> void:
 	_sprite = sprite
 
+# Copies purely visual state (graphic effects + size scaling) from another
+# sprite's looks. Used when a clone is created so it matches its origin.
+func copy_state_from(other: ScratchLooks) -> void:
+	if other == null:
+		return
+	_effects = other._effects.duplicate()
+	_apply_scale()
+	_apply_effects()
+
 func _ensure_bubble() -> Label:
 	if _bubble == null or not is_instance_valid(_bubble):
 		_bubble = Label.new()

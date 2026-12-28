@@ -23,4 +23,5 @@ static func emit(block: ScratchBlockModel, ctx: EmitContext) -> void:
 		ScratchBlockModel.BlockTypes.SENSING: SensingEmitter.emit_statement(block, ctx)
 		ScratchBlockModel.BlockTypes.DATA: DataEmitter.emit_statement(block, ctx)
 		ScratchBlockModel.BlockTypes.PROCEDURES: ProceduresEmitter.emit_statement(block, ctx)
+		ScratchBlockModel.BlockTypes.PEN: PenEmitter.emit_statement(block, ctx)
 		_: ctx.writer.line("# TODO statement: " + block.opcode)

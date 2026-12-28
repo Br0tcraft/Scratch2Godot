@@ -10,7 +10,7 @@ static func emit(input: ScratchInputModel, ctx: EmitContext) -> String:
         ScratchInputModel.InputType.VARIABLE:
             return _emit_var_ref(input.block_id, ctx)
         ScratchInputModel.InputType.LIST:
-            return ctx.gd_list_name(input.block_id)
+            return _emit_list_ref(input.block_id, ctx)
         ScratchInputModel.InputType.BLOCK_REF:
             var block: ScratchBlockModel = ctx.sprite.scripts.get(input.block_id)
             if block == null:
@@ -26,6 +26,15 @@ static func _emit_var_ref(sb3_id: String, ctx: EmitContext) -> String:
             return ctx.gd_global_var_names[sb3_id]
         return "stage." + ctx.gd_global_var_names[sb3_id]
     return "0.0  # unresolved var: " + sb3_id
+
+static func _emit_list_ref(sb3_id: String, ctx: EmitContext) -> String:
+    if ctx.gd_local_list_names.has(sb3_id):
+        return ctx.gd_local_list_names[sb3_id]
+    if ctx.gd_global_list_names.has(sb3_id):
+        if ctx.sprite == ctx.project.stage:
+            return ctx.gd_global_list_names[sb3_id]
+        return "stage." + ctx.gd_global_list_names[sb3_id]
+    return "[]  # unresolved list: " + sb3_id
 
 static func emit_block(block: ScratchBlockModel, ctx: EmitContext) -> String:
     if block.opcode.begins_with("argument_reporter_"):

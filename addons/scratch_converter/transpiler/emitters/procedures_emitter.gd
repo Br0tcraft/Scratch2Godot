@@ -27,7 +27,7 @@ static func _parse_arg_ids(raw) -> Array:
 static func _sanitize_arg_name(raw: String) -> String:
     var out := ""
     for ch in raw:
-        out += ch if (ch.is_valid_identifier() or ch == "_") else "_"
+        out += ch if (ch.is_valid_identifier() or ch.is_valid_int() or ch == "_") else "_"
     if out.is_empty() or out[0].is_valid_int():
         out = "_" + out
     return "_arg_" + out.to_lower()
@@ -35,6 +35,6 @@ static func _sanitize_arg_name(raw: String) -> String:
 static func _proc_func_name(proccode: String) -> String:
     var out := "proc_"
     for ch in proccode:
-        if ch.is_valid_identifier() or ch == "_" or ch == " " or ch == "%":
+        if ch.is_valid_identifier() or ch.is_valid_int() or ch == "_" or ch == " " or ch == "%":
             out += "_" if (ch == " " or ch == "%") else ch
     return out.to_lower().strip_edges()

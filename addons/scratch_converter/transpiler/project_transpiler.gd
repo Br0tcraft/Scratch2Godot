@@ -294,7 +294,7 @@ func _remove_recursive(path: String) -> void:
 func _sanitize_node_name(raw: String) -> String:
     var out := ""
     for ch in raw:
-        if ch.is_valid_identifier() or ch == "_":
+        if ch.is_valid_identifier() or ch.is_valid_int() or ch == "_":
             out += ch
         else:
             out += "_"

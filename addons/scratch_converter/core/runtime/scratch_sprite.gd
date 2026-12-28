@@ -17,6 +17,7 @@ var control: ScratchControl
 var looks: ScratchLooks
 var sound: ScratchSoundPlayer
 var sensing: ScratchSensing
+var pen: ScratchPen
 
 @export var costumes: Array[ScratchCostume] = []
 @export var sounds: Array[ScratchSound] = []
@@ -36,6 +37,7 @@ var sensing: ScratchSensing
 @export var draggable: bool = false
 
 var _stage_cache: ScratchSprite = null
+var _pen_canvas: ScratchPenCanvas = null
 var stage: ScratchSprite:
 	get:
 		if _stage_cache == null or not is_instance_valid(_stage_cache):
@@ -82,12 +84,30 @@ func _ready() -> void:
 	looks = ScratchLooks.new(self)
 	sound = ScratchSoundPlayer.new(self)
 	sensing = ScratchSensing.new(self)
+	pen = ScratchPen.new(self)
 
+	set_notify_transform(true)
 	_setup_hitbox()
 	_apply_costume()
 	_register_hats()
 
 	set_process_input(true)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED and pen != null:
+		pen.on_transform_changed()
+
+func get_pen_canvas() -> ScratchPenCanvas:
+	if _pen_canvas != null and is_instance_valid(_pen_canvas):
+		return _pen_canvas
+	var st := stage
+	if st != null and st != self:
+		return st.get_pen_canvas()
+	_pen_canvas = ScratchPenCanvas.new()
+	_pen_canvas.name = "PenCanvas"
+	add_child(_pen_canvas)
+	move_child(_pen_canvas, get_child_count() - 1)
+	return _pen_canvas
 
 func _apply_costume() -> void:
 	if costumes.is_empty():

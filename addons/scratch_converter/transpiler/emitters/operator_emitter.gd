@@ -33,7 +33,7 @@ static func emit_expression(block: ScratchBlockModel, ctx: EmitContext) -> Strin
         "operator_mathop":
             var op: String = _field(block, "OPERATOR", "abs")
             var x := ExpressionEmitter.emit(block.inputs.get("NUM"), ctx)
-            return "ScratchOperators.mathop(\"%s\", S.num(%s))" % [op, x]
+            return "S.mathop(\"%s\", S.num(%s))" % [op, x]
         "operator_lt":
             var a := ExpressionEmitter.emit(block.inputs.get("OPERAND1"), ctx)
             var b := ExpressionEmitter.emit(block.inputs.get("OPERAND2"), ctx)
@@ -64,7 +64,7 @@ static func emit_expression(block: ScratchBlockModel, ctx: EmitContext) -> Strin
         "operator_letter_of":
             var i := ExpressionEmitter.emit(block.inputs.get("LETTER"), ctx)
             var s := ExpressionEmitter.emit(block.inputs.get("STRING"), ctx)
-            return "ScratchOperators.letter_of(%s, %s)" % [i, s]
+            return "S.letter_of(%s, %s)" % [i, s]
         "operator_length":
             var s := ExpressionEmitter.emit(block.inputs.get("STRING"), ctx)
             return "S.str(%s).length()" % s

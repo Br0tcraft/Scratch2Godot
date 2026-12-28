@@ -41,29 +41,41 @@ func build(sprite: ScratchSpriteModel, project: ScratchProjectModel) -> String:
     return out
 
 func _collect_local_var_names(vars: Array[ScratchVariableModel], lists: Array[ScratchListModel]) -> void:
+    var used: Dictionary = {}
     for v in vars:
         if not ctx.gd_local_var_names.has(v.id):
-            ctx.gd_local_var_names[v.id] = _sanitize("_v_" + v.name)
+            ctx.gd_local_var_names[v.id] = _dedupe(used, _sanitize("_v_" + v.name))
     for l in lists:
         if not ctx.gd_local_list_names.has(l.id):
-            ctx.gd_local_list_names[l.id] = _sanitize("_l_" + l.name)
+            ctx.gd_local_list_names[l.id] = _dedupe(used, _sanitize("_l_" + l.name))
 
 func _collect_global_var_names(vars: Array[ScratchVariableModel], lists: Array[ScratchListModel]) -> void:
+    var used: Dictionary = {}
     for v in vars:
         if not ctx.gd_global_var_names.has(v.id):
-            ctx.gd_global_var_names[v.id] = _sanitize("_v_" + v.name)
+            ctx.gd_global_var_names[v.id] = _dedupe(used, _sanitize("_v_" + v.name))
     for l in lists:
         if not ctx.gd_global_list_names.has(l.id):
-            ctx.gd_global_list_names[l.id] = _sanitize("_l_" + l.name)
+            ctx.gd_global_list_names[l.id] = _dedupe(used, _sanitize("_l_" + l.name))
 
 func _collect_broadcasts(sprite: ScratchSpriteModel) -> void:
+    var used: Dictionary = {}
     for b in sprite.broadcasts:
-        ctx.broadcast_names[b.name] = _sanitize("bc_" + b.name)
+        ctx.broadcast_names[b.name] = _dedupe(used, _sanitize("bc_" + b.name))
+
+func _dedupe(used: Dictionary, base: String) -> String:
+    var name := base
+    var counter := 1
+    while used.has(name):
+        counter += 1
+        name = "%s_%d" % [base, counter]
+    used[name] = true
+    return name
 
 func _sanitize(raw: String) -> String:
     var out := ""
     for ch in raw:
-        out += ch if (ch.is_valid_identifier() or ch == "_") else "_"
+        out += ch if (ch.is_valid_identifier() or ch.is_valid_int() or ch == "_") else "_"
     if out.is_empty() or out[0].is_valid_int():
         out = "_" + out
     return out.to_lower()
