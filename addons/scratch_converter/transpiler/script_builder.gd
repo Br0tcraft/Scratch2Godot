@@ -317,8 +317,31 @@ func _emit_procedure_definition(block: ScratchBlockModel) -> void:
     var args := _get_proc_arg_names(block)
     var fname := ctx.proc_func_names.get(pc, ProceduresEmitter._proc_func_name(pc))
     var params := "ctx: ScriptContext"
-    for a in args:
-        params += ", %s: Variant" % ProceduresEmitter._sanitize_arg_name(str(a))
+    var names: Array[String] = []
+    var last_index: Dictionary = {}
+    for i in args.size():
+        last_index[str(args[i])] = i
+    for i in args.size():
+        var raw_name := str(args[i])
+        if last_index[raw_name] == i:
+            names.append(ProceduresEmitter._sanitize_arg_name(raw_name))
+        else:
+            names.append("")
+    var used: Dictionary = {}
+    for n in names:
+        if not n.is_empty():
+            used[n] = true
+    var unused_counter := 0
+    for i in names.size():
+        if names[i].is_empty():
+            var throwaway := "_unused_%d" % unused_counter
+            while used.has(throwaway):
+                unused_counter += 1
+                throwaway = "_unused_%d" % unused_counter
+            unused_counter += 1
+            used[throwaway] = true
+            names[i] = throwaway
+        params += ", %s: Variant" % names[i]
     ctx.writer.line()
     ctx.writer.line("func %s(%s) -> void:" % [fname, params])
     ctx.writer.indent()

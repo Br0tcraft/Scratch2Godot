@@ -30,8 +30,6 @@ static func emit_statement(block: ScratchBlockModel, ctx: EmitContext) -> void:
         _:
             ctx.writer.line("# TODO pen: " + block.opcode)
 
-# The COLOR input of "set pen color to [color]" is a colour picker (hex string) by
-# default, but can also be any numeric reporter. Emit a numeric RGB value either way.
 static func _emit_color_input(block: ScratchBlockModel, key: String, ctx: EmitContext) -> String:
     var inp := block.inputs.get(key)
     if inp == null:
@@ -42,7 +40,6 @@ static func _emit_color_input(block: ScratchBlockModel, key: String, ctx: EmitCo
             return str(rgb)
     return "S.num(%s)" % ExpressionEmitter.emit(inp, ctx)
 
-# Returns the packed 0xRRGGBB integer for a "#rrggbb" (or "rrggbb") string, else -1.
 static func _parse_color_string(raw: String) -> int:
     var s := raw.strip_edges()
     if s.begins_with("#"):

@@ -5,6 +5,15 @@ static func emit_statement(block: ScratchBlockModel, ctx: EmitContext) -> void:
     match block.opcode:
         "procedures_call":
             var proccode: String = block.mutation.get("proccode", "")
+            if proccode == "\u200b\u200berror\u200b\u200b %s":
+                ctx.writer.line("printerr(%s)" % ExpressionEmitter.emit(block.inputs.get("arg0"), ctx))
+                return
+            if proccode == "\u200b\u200bwarn\u200b\u200b %s":
+                ctx.writer.line("print(\"Warning: \" + str(%s))" % ExpressionEmitter.emit(block.inputs.get("arg0"), ctx))
+                return
+            if proccode == "\u200b\u200blog\u200b\u200b %s":
+                ctx.writer.line("print(%s)" % ExpressionEmitter.emit(block.inputs.get("arg0"), ctx))
+                return
             if proccode.is_empty():
                 ctx.writer.line("# TODO procedures_call: missing proccode")
                 return

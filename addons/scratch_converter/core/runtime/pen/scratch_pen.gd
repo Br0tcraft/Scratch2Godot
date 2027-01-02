@@ -29,9 +29,6 @@ func _canvas() -> ScratchPenCanvas:
 	return stage.get_pen_canvas()
 
 
-# Canvas-local position of the sprite origin. The pen layer is a child of the
-# stage at its origin, and sprites share the stage's parent, so the sprite's
-# local position already matches the pen layer's coordinate space.
 func _pos() -> Vector2:
 	return _sprite.position
 
@@ -110,9 +107,6 @@ func get_size() -> float:
 	return _size
 
 
-# Called by ScratchSprite on every transform change. Draws a trail segment when
-# the sprite's position changed while the pen is down (rotation/scale changes
-# leave the position untouched and are ignored).
 func on_transform_changed() -> void:
 	if _sprite == null or not is_instance_valid(_sprite):
 		return
